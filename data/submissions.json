@@ -24214,5 +24214,29 @@
     "length": 3376,
     "result": "AC",
     "execution_time": 239
+  },
+  {
+    "id": 81243673,
+    "epoch_second": 1796305308,
+    "problem_id": "joi2025_yo2_d",
+    "contest_id": "joi2025yo2",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 3681,
+    "result": "AC",
+    "execution_time": 2805
+  },
+  {
+    "id": 81246703,
+    "epoch_second": 1796336564,
+    "problem_id": "joig2022_f",
+    "contest_id": "joig2022-open",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 3436,
+    "result": "AC",
+    "execution_time": 3634
   }
 ]
