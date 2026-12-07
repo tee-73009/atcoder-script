@@ -24514,5 +24514,89 @@
     "length": 21317,
     "result": "AC",
     "execution_time": 6
+  },
+  {
+    "id": 81348451,
+    "epoch_second": 1796640113,
+    "problem_id": "abc299_g",
+    "contest_id": "abc299",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 0.0,
+    "length": 21205,
+    "result": "WA",
+    "execution_time": 120
+  },
+  {
+    "id": 81348667,
+    "epoch_second": 1796641200,
+    "problem_id": "abc299_g",
+    "contest_id": "abc299",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 600.0,
+    "length": 21216,
+    "result": "AC",
+    "execution_time": 144
+  },
+  {
+    "id": 81350262,
+    "epoch_second": 1796645819,
+    "problem_id": "abc344_f",
+    "contest_id": "abc344",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 550.0,
+    "length": 21904,
+    "result": "AC",
+    "execution_time": 577
+  },
+  {
+    "id": 81351810,
+    "epoch_second": 1796651418,
+    "problem_id": "abc449_e",
+    "contest_id": "abc449",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 475.0,
+    "length": 22886,
+    "result": "AC",
+    "execution_time": 132
+  },
+  {
+    "id": 81352225,
+    "epoch_second": 1796653287,
+    "problem_id": "abc339_g",
+    "contest_id": "abc339",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 0.0,
+    "length": 23112,
+    "result": "RE",
+    "execution_time": 902
+  },
+  {
+    "id": 81352261,
+    "epoch_second": 1796653453,
+    "problem_id": "abc339_g",
+    "contest_id": "abc339",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 600.0,
+    "length": 23110,
+    "result": "AC",
+    "execution_time": 1795
+  },
+  {
+    "id": 81352669,
+    "epoch_second": 1796655536,
+    "problem_id": "abc362_g",
+    "contest_id": "abc362",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 575.0,
+    "length": 21612,
+    "result": "AC",
+    "execution_time": 228
   }
 ]
