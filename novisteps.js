@@ -17,8 +17,8 @@
     ];
 
     /**
-     * 回答状況を取得する。
-     * Novistepsの現在のDOM、およびClimbModeの実装に合わせている。
+- 回答状況を取得する。
+- Novistepsの現在のDOM、およびClimbModeの実装に合わせている。
      */
     function getProblemStatus(row) {
         if (!row) return 'Unknown';
@@ -60,9 +60,9 @@
     }
 
     /**
-     * 未ACか判定。
+- 未ACか判定。
      *
-     * AC・解説ACは消化済みとして除外する。
+- AC・解説ACは消化済みとして除外する。
      */
     function isUnsolved(row) {
         const status = getProblemStatus(row);
@@ -71,7 +71,7 @@
     }
 
     /**
-     * 指定グレードのボタンを探す。
+- 指定グレードのボタンを探す。
      */
     function findGradeButton(grade) {
         const buttons = [...document.querySelectorAll('button')];
@@ -86,16 +86,16 @@
     }
 
     /**
-     * 正規表現用エスケープ。
+- 正規表現用エスケープ。
      */
     function escapeRegExp(text) {
         return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
 
     /**
-     * グレードボタンの周辺から問題リンクを持つコンテナを探す。
+- グレードボタンの周辺から問題リンクを持つコンテナを探す。
      *
-     * ClimbModeのcontent.jsと同じく、最大5階層たどる。
+- ClimbModeのcontent.jsと同じく、最大5階層たどる。
      */
     function findProblemContainer(gradeButton) {
         let container = gradeButton;
@@ -121,7 +121,7 @@
     }
 
     /**
-     * グレードを展開する。
+- グレードを展開する。
      */
     async function expandGrade(gradeButton) {
         const expanded = gradeButton.getAttribute('aria-expanded');
@@ -136,12 +136,12 @@
 
     /** コンテストが指定された種別・回数の範囲内か判定する。
      *
-     * contestFilter:
-     *   type: 'abc' | 'arc' | 'agc' | 'awc' | ''
-     *   start: number
-     *   end: number
+- contestFilter:
+-   type: 'abc' | 'arc' | 'agc' | 'awc' | ''
+-   start: number
+-   end: number
      *
-     * 回数は [start, end) の半開区間。
+- 回数は [start, end) の半開区間。
      */
     let contestFilter = {
         type: '',
@@ -150,14 +150,14 @@
     };
 
     function isContestInRange(link) {
-         const match = link.href.match(
-             /atcoder\.jp\/contests\/(abc|arc|agc|awc)(\d+)/
-         );
+        const match = link.href.match(
+            /atcoder\.jp\/contests\/(abc|arc|agc|awc)(\d+)/
+        );
 
-        // ABC/ARC/AGC/AWC以外は、種別を限定しない場合のみ対象
-         if (!match) {
-            return contestFilter.type === '';
-         }
+        // ABC/ARC/AGC/AWCとして認識できないURLは対象外
+        if (!match) {
+            return false;
+        }
 
         const [, type, numberText] = match;
         const number = Number(numberText);
@@ -177,7 +177,7 @@
 
 
     /**
-     * 指定グレードの未AC問題を取得する。
+- 指定グレードの未AC問題を取得する。
      */
     function getUnsolvedProblems(container) {
         const links = [...container.querySelectorAll(
@@ -226,7 +226,7 @@
     }
 
     /**
-     * ランダムに1問選ぶ。
+- ランダムに1問選ぶ。
      */
     function chooseRandom(array) {
         if (array.length === 0) {
@@ -239,7 +239,7 @@
     }
 
     /**
-     * 選択した問題をグレード内の一番上へ移動。
+- 選択した問題をグレード内の一番上へ移動。
      */
     function moveToTop(problem) {
         const row = problem.row;
@@ -289,7 +289,7 @@
     }
 
     /**
-     * メッセージ表示用。
+- メッセージ表示用。
      */
     function showMessage(message) {
         const dialog = document.createElement('dialog');
@@ -345,10 +345,12 @@
 
 
     /**
-     * グレード選択ダイアログ。
+- グレード選択ダイアログ。
      */
     function showGradeDialog() {
         return new Promise(resolve => {
+            const savedOptions = loadSearchOptions();
+
             const dialog = document.createElement('dialog');
 
             dialog.style.cssText = `
@@ -361,7 +363,9 @@
 
             const options = GRADES.map(
                 grade => `
-                         <option value="${grade}">
+                         <option value="${grade}"
+                             ${savedOptions?.grade === grade ? 'selected' : ''}
+                         >
                              ${grade}
                          </option>
                      `
@@ -369,7 +373,9 @@
 
             const contestTypeOptions = CONTEST_TYPES.map(
                 ({ value, label }) => `
-                        <option value="${value}">
+                        <option value="${value}"
+                            ${savedOptions?.type === value ? 'selected' : ''}
+                        >
                             ${label}
                         </option>
                     `
@@ -435,25 +441,6 @@
                                 回の範囲 [開始, 終了)
                             </label>
 
-                            <label style="
-                                display: flex;
-                                align-items: center;
-                                gap: 6px;
-                                margin-bottom: 8px;
-                                font-weight: normal;
-                            ">
-                                <input
-                                    id="novisteps-contest-range-unlimited"
-                                    type="checkbox"
-                                >
-                                回の範囲を指定しない
-                            </label>
-
-                             <div style="
-                                 display: flex;
-                                 align-items: center;
-                                 gap: 8px;
-                             ">
                             <div style="
                                 display: flex;
                                 align-items: center;
@@ -464,6 +451,7 @@
                                     type="number"
                                     min="1"
                                     placeholder="開始"
+                                    value="${savedOptions?.start ?? ''}"
                                     style="
                                         width: 100%;
                                         padding: 8px;
@@ -479,6 +467,7 @@
                                     type="number"
                                     min="1"
                                     placeholder="終了"
+                                    value="${savedOptions?.end ?? ''}"
                                     style="
                                         width: 100%;
                                         padding: 8px;
@@ -512,24 +501,6 @@
             `;
             document.body.appendChild(dialog);
 
-            const unlimitedCheckbox = dialog.querySelector(
-                '#novisteps-contest-range-unlimited'
-            );
-
-            const startInput = dialog.querySelector(
-                '#novisteps-contest-start'
-            );
-
-            const endInput = dialog.querySelector(
-                '#novisteps-contest-end'
-            );
-
-            unlimitedCheckbox.addEventListener('change', () => {
-                startInput.disabled = unlimitedCheckbox.checked;
-                endInput.disabled = unlimitedCheckbox.checked;
-            });
-
-
             dialog.addEventListener('close', () => {
                 const result = dialog.returnValue;
 
@@ -553,15 +524,13 @@
 
                     const start = Number(startInput.value);
                     const end = Number(endInput.value);
-                    
-                    const unlimited = unlimitedCheckbox.checked;
 
-                    if (!unlimited && (
+                    if (
                         !Number.isInteger(start) ||
                         !Number.isInteger(end) ||
                         start < 1 ||
                         end <= start
-                    )) {
+                    ) {
                         dialog.remove();
                         showMessage(
                             '回の範囲を正しく指定してください。\n' +
@@ -571,12 +540,16 @@
                         return;
                     }
 
-                     resolve({
-                         grade,
-                         type,
-                        start: unlimited ? 0 : start,
-                        end: unlimited ? Infinity : end
-                     });
+                    const selection = {
+                        grade,
+                        type,
+                        start,
+                        end
+                    };
+
+                    saveSearchOptions(selection);
+
+                    resolve(selection);
                 } else {
                     resolve(null);
                 }
@@ -589,7 +562,7 @@
     }
 
     /**
-     * HTMLエスケープ。
+- HTMLエスケープ。
      */
     function escapeHtml(text) {
         const div = document.createElement('div');
@@ -603,7 +576,33 @@
     }
 
     /**
-     * メイン処理。
+- 検索オプションの保存・読み込み。
+     */
+    const SEARCH_OPTIONS_KEY = 'novisteps-picker-search-options';
+
+    function saveSearchOptions(options) {
+        try {
+            localStorage.setItem(
+                SEARCH_OPTIONS_KEY,
+                JSON.stringify(options)
+            );
+        } catch {
+            // 保存に失敗しても致命的ではないため無視する
+        }
+    }
+
+    function loadSearchOptions() {
+        try {
+            const raw = localStorage.getItem(SEARCH_OPTIONS_KEY);
+
+            return raw ? JSON.parse(raw) : null;
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+- メイン処理。
      */
     async function main() {
         const selection = await showGradeDialog();
@@ -667,9 +666,7 @@
             {
                 grade,
                 contestType: type || 'all',
-                contestRange: end === Infinity
-                    ? '指定なし'
-                    : `[${start}, ${end})`,
+                contestRange: `[${start}, ${end})`,
                 title: selected.title,
                 url: selected.url,
                 status: getProblemStatus(selected.row),
@@ -679,8 +676,8 @@
     }
 
     /*
-     * ページ読み込み直後だとSvelte側のDOM生成が
-     * 完了していない可能性があるので少し待つ。
+- ページ読み込み直後だとSvelte側のDOM生成が
+- 完了していない可能性があるので少し待つ。
      */
     wait(500).then(addPickerButton);
 })();
