@@ -558,6 +558,7 @@
             });
 
             dialog.showModal();
+            document.activeElement?.blur();
         });
     }
 
