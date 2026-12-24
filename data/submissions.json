@@ -25750,5 +25750,17 @@
     "length": 20907,
     "result": "AC",
     "execution_time": 5
+  },
+  {
+    "id": 81649117,
+    "epoch_second": 1798127016,
+    "problem_id": "abc230_f",
+    "contest_id": "abc230",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 500.0,
+    "length": 21713,
+    "result": "AC",
+    "execution_time": 62
   }
 ]
