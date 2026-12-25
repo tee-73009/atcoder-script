@@ -25762,5 +25762,29 @@
     "length": 21713,
     "result": "AC",
     "execution_time": 62
+  },
+  {
+    "id": 81651458,
+    "epoch_second": 1798165177,
+    "problem_id": "abc228_g",
+    "contest_id": "abc228",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 600.0,
+    "length": 21717,
+    "result": "AC",
+    "execution_time": 170
+  },
+  {
+    "id": 81651698,
+    "epoch_second": 1798167319,
+    "problem_id": "abc255_h",
+    "contest_id": "abc255",
+    "user_id": "tee_73009",
+    "language": "C++23 (GCC 15.2.0)",
+    "point": 600.0,
+    "length": 28353,
+    "result": "AC",
+    "execution_time": 214
   }
 ]
