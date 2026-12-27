@@ -25894,5 +25894,41 @@
     "length": 22120,
     "result": "AC",
     "execution_time": 77
+  },
+  {
+    "id": 81718646,
+    "epoch_second": 1798339601,
+    "problem_id": "abc488_g",
+    "contest_id": "abc488",
+    "user_id": "tee_73009",
+    "language": "Python (PyPy 3.11-v7.3.20)",
+    "point": 0.0,
+    "length": 559,
+    "result": "TLE",
+    "execution_time": null
+  },
+  {
+    "id": 81721013,
+    "epoch_second": 1798353553,
+    "problem_id": "joi2012yo_f",
+    "contest_id": "joi2012yo",
+    "user_id": "tee_73009",
+    "language": "Python (PyPy 3.11-v7.3.20)",
+    "point": 0.0,
+    "length": 3788,
+    "result": "CE",
+    "execution_time": null
+  },
+  {
+    "id": 81721019,
+    "epoch_second": 1798353574,
+    "problem_id": "joi2012yo_f",
+    "contest_id": "joi2012yo",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 3788,
+    "result": "AC",
+    "execution_time": 2312
   }
 ]
