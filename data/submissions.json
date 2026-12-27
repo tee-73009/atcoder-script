@@ -25930,5 +25930,17 @@
     "length": 3788,
     "result": "AC",
     "execution_time": 2312
+  },
+  {
+    "id": 81722138,
+    "epoch_second": 1798358074,
+    "problem_id": "joig2026final_i",
+    "contest_id": "joig2026final",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 2614,
+    "result": "AC",
+    "execution_time": 20
   }
 ]
