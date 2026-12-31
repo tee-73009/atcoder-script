@@ -26170,5 +26170,65 @@
     "length": 3261,
     "result": "AC",
     "execution_time": 4
+  },
+  {
+    "id": 81769428,
+    "epoch_second": 1798678987,
+    "problem_id": "joisc2008_origami",
+    "contest_id": "joisc2008",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 2707,
+    "result": "AC",
+    "execution_time": 155
+  },
+  {
+    "id": 81770052,
+    "epoch_second": 1798682418,
+    "problem_id": "joisc2008_nile",
+    "contest_id": "joisc2008",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 50.0,
+    "length": 3043,
+    "result": "TLE",
+    "execution_time": null
+  },
+  {
+    "id": 81770075,
+    "epoch_second": 1798682593,
+    "problem_id": "joisc2008_nile",
+    "contest_id": "joisc2008",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 3009,
+    "result": "AC",
+    "execution_time": 64
+  },
+  {
+    "id": 81770136,
+    "epoch_second": 1798682982,
+    "problem_id": "joisc2008_cheating",
+    "contest_id": "joisc2008",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 3005,
+    "result": "AC",
+    "execution_time": 38
+  },
+  {
+    "id": 81770199,
+    "epoch_second": 1798683375,
+    "problem_id": "joisc2008_committee",
+    "contest_id": "joisc2008",
+    "user_id": "tee_73009",
+    "language": "C++ IOI-Style(GNU++20) (GCC 14.2.0)",
+    "point": 100.0,
+    "length": 2840,
+    "result": "AC",
+    "execution_time": 26
   }
 ]
