@@ -26230,5 +26230,17 @@
     "length": 2840,
     "result": "AC",
     "execution_time": 26
+  },
+  {
+    "id": 81780811,
+    "epoch_second": 1798729854,
+    "problem_id": "iroha2019_day3_j",
+    "contest_id": "iroha2019-day3",
+    "user_id": "tee_73009",
+    "language": "Text (cat 9.4)",
+    "point": 100.0,
+    "length": 9,
+    "result": "AC",
+    "execution_time": 1
   }
 ]
